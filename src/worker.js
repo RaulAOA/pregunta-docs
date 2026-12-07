@@ -13,7 +13,7 @@ function progress(p) {
 }
 
 async function getEmbedder() {
-  // Modelo cuantizado a 8 bits (113 MB) en la CPU: para bibliotecas personales va sobrado,
+  // Modelo cuantizado a 8 bits (118 MB, más 17 MB de tokenizador) en la CPU: para bibliotecas personales va sobrado,
   // y en GPU haría falta la versión completa (unos 470 MB).
   embedder ??= await pipeline("feature-extraction", EMBEDDER, { device: "wasm", dtype: "q8", progress_callback: progress });
   return embedder;

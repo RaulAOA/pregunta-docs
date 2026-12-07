@@ -34,7 +34,7 @@ python -m http.server 8000
 
 ## Cómo probarlo
 
-1. Pulsa **Cargar documentos de ejemplo**. Son los README de otros proyectos míos; uno está convertido a PDF para probar la lectura página a página. La primera vez se descarga el modelo de búsqueda (113 MB).
+1. Pulsa **Cargar documentos de ejemplo**. Son los README de otros proyectos míos; uno está convertido a PDF para probar la lectura página a página. La primera vez se descarga el modelo de búsqueda (unos 135 MB, contando el tokenizador).
 2. Prueba las preguntas de ejemplo o escribe la tuya.
 3. Haz clic en el número de la cita para ir al fragmento del que sale la respuesta.
 
@@ -87,7 +87,7 @@ tests/              tests de chunk.js y search.js (Node y navegador)
 - **Prefijos de e5.** El modelo espera `query:` en las preguntas y `passage:` en los fragmentos; sin ellos la búsqueda empeora de forma notable.
 - **Elección de la frase por significado.** Las frases de los 5 mejores fragmentos se comparan una a una con la pregunta usando el mismo modelo; las palabras clave y la posición del fragmento solo desempatan.
 - **Sin redacción con un modelo de lenguaje, a propósito.** Probé a redactar la respuesta con Qwen2.5-0.5B ejecutado en el navegador. En la GPU devolvía texto sin sentido y en la CPU tardaba más de un minuto e ignoraba los fragmentos: respondía de memoria a preguntas que no estaban en los documentos. Preferí una respuesta extractiva fiable, con su cita, a una redactada que se inventa cosas. El siguiente paso natural sería conectar un modelo más grande mediante una API.
-- **Errores encontrados al probar con datos reales.** pdf.js 6 cambió cómo se libera un documento; con WebGPU se descargaba la versión completa del modelo (487 MB en vez de 113 MB); y al quitar las tildes desaparecía también la ñ («año» acababa como «ano»). Todos están corregidos, y el de la ñ tiene su test.
+- **Errores encontrados al probar con datos reales.** pdf.js 6 cambió cómo se libera un documento; con WebGPU se descargaba la versión completa del modelo (487 MB en vez de 135 MB); y al quitar las tildes desaparecía también la ñ («año» acababa como «ano»). Todos están corregidos, y el de la ñ tiene su test.
 
 ## Licencia
 
