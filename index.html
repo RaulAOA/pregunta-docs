@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pregunta a tus documentos · RAG en el navegador</title>
+  <meta name="description" content="Sube PDFs, textos o Markdown y hazles preguntas. Búsqueda semántica y por palabras clave con citas a la página exacta, todo dentro de tu navegador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5f58'/%3E%3Crect x='8' y='7' width='14' height='18' rx='2' fill='white'/%3E%3Crect x='10' y='13' width='12' height='4' fill='%23ffe14d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Pregunta a tus <mark>documentos</mark></h1>
+        <p class="lead">Sube PDFs, textos o Markdown y pregúntales lo que quieras. Las respuestas citan la página de donde salen y <b>todo ocurre en tu navegador</b>: ningún documento se sube a ningún servidor.</p>
+      </div>
+      <ul class="badges">
+        <li>🔒 Privado</li>
+        <li>Búsqueda semántica + palabras clave</li>
+        <li>PDF, TXT y Markdown</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="library" aria-labelledby="t-lib">
+      <h2 id="t-lib">Biblioteca</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown" multiple hidden>
+        <span class="drop-title">Añadir documentos</span>
+        <span class="drop-sub">Arrastra o haz clic · PDF, TXT, MD</span>
+      </label>
+      <button type="button" class="btn" id="samples">Cargar documentos de ejemplo</button>
+      <div class="progress" id="progress" hidden>
+        <p id="progress-text"></p>
+        <div class="bar"><div class="bar-fill" id="bar"></div></div>
+      </div>
+      <p class="warn" id="warn" hidden></p>
+      <ul class="docs" id="docs"></ul>
+      <p class="empty" id="empty">Aún no hay documentos. Añade los tuyos o prueba con los de ejemplo.</p>
+      <button type="button" class="link danger" id="clear" hidden>Vaciar la biblioteca</button>
+    </aside>
+
+    <section class="ask" aria-labelledby="t-ask">
+      <h2 id="t-ask" class="visually-hidden">Preguntar</h2>
+      <form id="form" class="question">
+        <input type="search" id="q" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Pregunta">
+        <button type="submit" class="btn primary" id="go" disabled>Preguntar</button>
+      </form>
+      <div class="examples" id="examples" hidden></div>
+
+      <article class="answer" id="answer" hidden aria-live="polite">
+        <p class="answer-label" id="answer-label">Respuesta</p>
+        <div class="answer-text" id="answer-text"></div>
+        <p class="answer-meta" id="answer-meta"></p>
+      </article>
+
+      <section id="sources-box" hidden>
+        <h3>Fragmentos en los que se basa</h3>
+        <ol class="sources" id="sources"></ol>
+      </section>
+
+      <div class="how" id="how">
+        <h3>Cómo funciona</h3>
+        <ol>
+          <li><b>Lectura:</b> los PDF se leen página a página con pdf.js; los Markdown, por secciones.</li>
+          <li><b>Troceado:</b> el texto se divide en fragmentos de unas 700 letras cortados por frases.</li>
+          <li><b>Indexación:</b> cada fragmento se convierte en un vector con un modelo multilingüe (e5-small) y se guarda en tu navegador.</li>
+          <li><b>Búsqueda híbrida:</b> la pregunta se compara por significado (vectores) y por palabras (BM25), y se combinan ambas clasificaciones.</li>
+          <li><b>Respuesta:</b> dentro de los 5 mejores fragmentos se elige la frase que más se parece a la pregunta y se muestra con su cita. Si nada encaja, lo dice en vez de inventar.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Modelo de embeddings ejecutado con <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a>; lectura de PDF con <a href="https://mozilla.github.io/pdf.js/">pdf.js</a>. <a href="https://github.com/RaulAOA/pregunta-docs">Código en GitHub</a></p>
+  </footer>
+</body>
+</html>

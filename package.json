@@ -1,0 +1,11 @@
+{
+  "name": "pregunta-docs",
+  "private": true,
+  "type": "module",
+  "description": "RAG en el navegador: pregunta a tus PDF y textos con búsqueda híbrida y citas.",
+  "scripts": {
+    "test": "node tests/run-node.mjs",
+    "start": "python -m http.server 8000"
+  },
+  "license": "MIT"
+}
